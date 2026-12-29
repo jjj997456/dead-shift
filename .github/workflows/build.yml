@@ -1,0 +1,19 @@
+name: Build EXE
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: Expand-Archive (Get-Item *.zip) -DestinationPath . -Force
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+        working-directory: dead-shift
+      - run: npm run build
+        working-directory: dead-shift
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DeadShift-Windows
+          path: dead-shift/dist/*.exe
